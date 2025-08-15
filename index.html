@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./css/index.css">
+
+    <!-- 1) 載入 Google Fonts（以 Noto Sans/Serif TC 為例） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- 2) 載入 Bootstrap（示例用 v5 CDN） -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- 3) 覆寫 Bootstrap 字型（放在 Bootstrap 後面） -->
+    <style>
+        html {
+            font-feature-settings: "liga" 1;
+        }
+
+        html[lang="zh-Hant"] {}
+
+        /* 讓 Bootstrap 全站文字用 Google Fonts（有系統字為後備） */
+        :root {
+            --bs-font-sans-serif: "Noto Sans TC", system-ui, -apple-system, "Segoe UI",
+                "PingFang TC", "Hiragino Sans CNS", "Microsoft JhengHei",
+                Arial, sans-serif;
+
+            /* 自訂一個 heading 變數，方便調整標題字型 */
+            --bs-heading-font-family: "Noto Serif TC", "Noto Sans TC", system-ui, serif;
+        }
+
+        /* 套用到標題（Bootstrap 預設沒有 heading 的 CSS 變數，手動指定） */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--bs-heading-font-family);
+        }
+
+        /*（選配）做一個工具類，想在哪裡用襯線字就加 .font-serif */
+        .font-serif {
+            font-family: var(--bs-heading-font-family);
+        }
+    </style>
+
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-sm bg-body-tertiary " data-bs-theme="subtle">
+        <div class="container">
+            <div class="d-flex justify-content-around">
+                <a class="navbar-brand" href="#"><i class="fa-brands fa-apple" style="color: #010a18; "></i></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-body-emphasis" href="#" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                商店
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Action</a></li>
+                                <li><a class="dropdown-item" href="#">Another action</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="#">Something else here</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-body-emphasis" href="#" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Mac
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Action</a></li>
+                                <li><a class="dropdown-item" href="#">Another action</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="#">Something else here</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-body-emphasis" href="#" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                iPan
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Action</a></li>
+                                <li><a class="dropdown-item" href="#">Another action</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="#">Something else here</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-body-emphasis" href="#" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                iPhone
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Action</a></li>
+                                <li><a class="dropdown-item" href="#">Another action</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="#">Something else here</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-body-emphasis" href="#" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Watch
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Action</a></li>
+                                <li><a class="dropdown-item" href="#">Another action</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="#">Something else here</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-body-emphasis" href="#" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                AirPods
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Action</a></li>
+                                <li><a class="dropdown-item" href="#">Another action</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="#">Something else here</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-body-emphasis" href="#" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                TV和家庭
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Action</a></li>
+                                <li><a class="dropdown-item" href="#">Another action</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="#">Something else here</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-body-emphasis" href="#" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                娛樂
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Action</a></li>
+                                <li><a class="dropdown-item" href="#">Another action</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="#">Something else here</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-body-emphasis" href="#" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                配件
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Action</a></li>
+                                <li><a class="dropdown-item" href="#">Another action</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="#">Something else here</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-body-emphasis" href="#" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                支援服務
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Action</a></li>
+                                <li><a class="dropdown-item" href="#">Another action</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="#">Something else here</a></li>
+                            </ul>
+                        </li>
+
+                    </ul>
+                    <div class="position-relative d-flex align-items-center search me-5">
+                        <i class="fa-solid fa-magnifying-glass position-absolute ps-2 " style="color: #cdcdd6;"></i>
+
+                    </div>
+                    <button type="button" class="btn btn-sm me-2 btn-1">
+                        <i class="fa-solid fa-bag-shopping" style="color: #cdcdd6;"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+    </nav>
+    <nav class="nav border-bottom d-flex justify-content-evenly opacity-75 bg-light-subtle  sticky-top">
+        <a class="nav-link active text-black fw-bolder " aria-current="page" href="#">App Store</a>
+        <a class="nav-link active text-body-tertiary position-absolute start-50 ps-5" aria-current=" page"
+            href="#">預覽</a>
+    </nav>
+    <div class="p-3 d-flex justify-content-evenly bg-body-tertiary h7 rounded-4 w650px h50px mt-3 mb-3 m-auto ">
+        <div class="">
+            此 App 只能透過 iPhone、iPad 及 Apple Watch 的 App Store 取得。
+        </div>
+    </div>
+    <header class="container d-flex justify-content-center h-100 pb-1 gap-2">
+        <div class="img-head mt-3 h150px w150px rounded-4 overflow-hidden ">
+            <img class="object-fit-cover w-100 h-100"
+                src="https://i.pinimg.com/736x/19/15/e6/1915e6b7a0dd5dc7ceb364fc71f24bc5.jpg" alt="">
+        </div>
+        <div class="ms-5">
+            <div class="my-3 mb-2">
+                <div class="fw-bold h1">LINE</div>
+                <a href="" class="">LINE Corporation</a>
+            </div>
+            <div class="">
+                <a href="" class="fz-12">在「社交」類中排名第 14</a>
+                <figure class="we-star-rating text-secondary" aria-label="2.3（滿分 5 分）">
+                    <span class="we-star-rating-stars-outlines">
+                        <span class="we-star-rating-stars we-star-rating-stars-2_5"></span>
+                    </span>
+                    <figcaption class="we-rating-count star-rating__count fz-12">2.3 • 20.6万 則評分</figcaption>
+                </figure>
+                <div class="text-secondary-emphasis fz-12 pb-3">免費.提供 App 內購買</div>
+            </div>
+        </div>
+
+    </header>
+    <aside class="border-top bg-white sticky-top top54px p-3 ">
+        <div class="d-flex justify-content-center ">
+            <div class="nav nav-underline">
+                <!-- <a class="nav-link active" aria-current="page" href="#">Active</a> -->
+                <div class="text-blac fw-bold fz-20">截圖</div>
+                <a class="nav-link active text-primary fw-bold fz-14  " href="#">Phone</a>
+                <a class="nav-link fw-bold fz-14" href="#">iPad</a>
+                <a class="nav-link fw-bold fz-14" href="#">Apple Watch</a>
+            </div>
+        </div>
+        <div class="w650px h850px bg-secondary mt-3 mx-auto">
+            <div id="carouselExample" class="carousel slide h-100 p-5 ">
+                <div class="carousel-inner h-100">
+                    <div class="carousel-item h-100 active">
+                        <img src="https://i.pinimg.com/736x/2f/93/e2/2f93e24d1eafea43216403431b03c636.jpg"
+                            class="d-block w-231 h-497 object-fit-contain border rounded" alt="...">
+                    </div>
+                    <div class="carousel-item h-100 ">
+                        <img src="https://i.pinimg.com/736x/fc/4b/85/fc4b853e35a705a421cb75aa80343806.jpg"
+                            class="d-block w-231 h-497 object-fit-contain" alt="...">
+                    </div>
+                    <div class="carousel-item h-100">
+                        <img src="https://i.pinimg.com/736x/46/7b/19/467b19aafc84be1aff86f658a8c3cece.jpg"
+                            class="d-block w-231 h-497 object-fit-contain" alt="...">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExample"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+            <main class="flex-grow-1"></main>
+        </div>
+        </div>
+
+        <div class="container py-5">
+            <h1 class="mb-4 text-center font-serif">台灣智慧旅遊與安全生活 APP 推薦</h1>
+
+            <!-- APP 1 -->
+            <div class="mb-5">
+                <h2>台北安心回家APP（Taipei Safe Walk）</h2>
+                <p><strong>用途：</strong>保障台灣市民與旅客夜間返家的安全</p>
+                <p><strong>主要功能：</strong></p>
+                <ul>
+                    <li>路線CCTV即時監控</li>
+                    <li>一鍵報警連接110（含自動傳送位置）</li>
+                    <li>同行陪伴服務（由志工/社區警察提供）</li>
+                    <li>夜間安全路線規劃（根據燈光與人流推薦）</li>
+                </ul>
+                <p><strong>推薦對象：</strong>女性夜歸族、外籍旅客、夜間工作者</p>
+            </div>
+
+            <!-- APP 2 -->
+            <div class="mb-5">
+                <h2>台灣旅遊小幫手APP（Taiwan Travel Mate）</h2>
+                <p><strong>用途：</strong>旅客語言支援、旅遊協助與緊急資訊整合</p>
+                <p><strong>主要功能：</strong></p>
+                <ul>
+                    <li>支援中/英/日/韓/越/印語即時翻譯</li>
+                    <li>整合交通、景點、美食資訊</li>
+                    <li>提供緊急聯絡電話（如1990觀光客服專線）</li>
+                    <li>緊急事件處理指引（如遺失護照、受傷等）</li>
+                </ul>
+                <p><strong>推薦對象：</strong>來台旅遊的自由行旅客、外籍訪客</p>
+            </div>
+
+            <!-- APP 3 -->
+            <div class="mb-5">
+                <h2>國家快訊通APP（Taiwan Emergency Info）</h2>
+                <p><strong>用途：</strong>掌握國家重大資訊與災害措施</p>
+                <p><strong>主要功能：</strong></p>
+                <ul>
+                    <li>災害即時警報（地震、颱風、大雨等）</li>
+                    <li>附近醫院、避難所、派出所即時查詢</li>
+                    <li>緊急避難指南（含多語版本）</li>
+                    <li>重要新聞</li>
+                </ul>
+                <p><strong>推薦對象：</strong>居住台灣的居民與所有旅客</p>
+            </div>
+
+            <!-- APP 4 -->
+            <div class="mb-5">
+                <h2>健康自主守護APP（HealthQuarantine TW）</h2>
+                <p><strong>用途：</strong>居家健康</p>
+                <p><strong>主要功能：</strong></p>
+                <ul>
+                    <li>看診及回診提醒</li>
+                    <li>吃藥紀錄</li>
+                    <li>就醫幫助與健康諮詢功能</li>
+                </ul>
+                <p><strong>推薦對象：</strong>失智老人/長期就醫需求患者</p>
+                <p><strong>注意：</strong>可依政策自動切換成強制監控模式</p>
+            </div>
+
+            <!-- 翻譯 APP -->
+            <div class="mb-5">
+                <h2>翻譯工具APP（搭配使用）</h2>
+
+                <h4>翻譯小台幫（T-Trans by TCloud）</h4>
+                <ul>
+                    <li>台灣在地開發翻譯工具</li>
+                    <li>支援中文、英文、韓文、日文、泰文互譯</li>
+                    <li>可翻譯語音、圖片、手寫文字等</li>
+                </ul>
+
+                <h4>Google 翻譯</h4>
+                <ul>
+                    <li>全球最普及翻譯APP</li>
+                    <li>含即時鏡頭翻譯與離線詞庫</li>
+                    <li>適合旅途中即時應用</li>
+                </ul>
+
+                <h4>LINE 台語 & 外語翻譯機器人</h4>
+                <ul>
+                    <li>整合至LINE聊天介面</li>
+                    <li>可即時中譯韓/中譯台語與反向翻譯</li>
+                    <li>方便與本地商家或朋友溝通使用</li>
+                </ul>
+            </div>
+        </div>
+
+    </aside>
+    <footer class="bg-dark mt-auto">
+        <div class="container px-5">
+            <div class="nav justify-content-between">
+                <a class="nav-link text-light" href="#">關於</a>
+                <a class="nav-link text-light" href="#">工作機會</a>
+                <a class="nav-link text-light" href="#">Blog</a>
+                <a class="nav-link text-light" href="#">登廣告</a>
+                <a class="nav-link text-light" href="#">開發人員</a>
+                <a class="nav-link text-light" href="#">Cookies</a>
+                <a class="nav-link text-light" href="#">指南</a>
+                <a class="nav-link text-light" href="#">服務中心</a>
+                <a class="nav-link text-light" href="#">檢舉濫用</a>
+                <a class="nav-link text-light" href="#">繁體中文</a>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- <footer class="bg-body-tertiary">
+            <div class="container px-5">
+                <div class="">
+                    <a class="" href="#">Copyright © 2025 Apple Inc. 保留一切權利。</a>
+                    <a class="" href="#">English (UK)</a>
+                    <a class="" href="#">繁體中文(台灣)</a>
+                </div>
+            </div> -->
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

@@ -1,0 +1,135 @@
+@use "mixin" as *
+
+$line-green: #00C300
+$gray-100: #f8f9fa
+$radius-lg: 1rem
+$radius-xl: 1.25rem
+
+// 斷點（對齊 Bootstrap）
+$bp-sm: 576px
+$bp-md: 768px
+$bp-lg: 992px
+$bp-xl: 1200px
+$bp-xxl: 1400px
+
+// ===== Breakpoint Mixins（.sass 縮排語法）=====
+@mixin mq-min($bp)
+@media (min-width: $bp)
+@content
+
+@mixin mq-between($from, $to)
+@media (min-width: $from) and (max-width: $to)
+@content
+
+// ===== Typo 與基礎 =====
+html
+    font-family: "Noto Sans TC", system-ui, -apple-system, "Segoe UI", "PingFang TC", "Hiragino Sans CNS", "Microsoft JhengHei", Arial, sans-serif
+    font-size: 16px
+@include mq-min($bp-lg)
+    font-size: 17px
+@include mq-min($bp-xl)
+    font-size: 18px
+
+h1, h2, h3, h4, h5, h6
+    font-family: "Noto Serif TC", "Noto Sans TC", system-ui, serif
+
+// 上方灰底提示卡（容器寬度控制）
+.top-banner
+    background: $gray-100
+    border-radius: $radius-xl
+    text-align: center
+    padding: 1rem
+    max-width: 650px
+    margin-inline: auto
+
+// ===== Header（App 圖示 + 資訊）=====
+.app-icon
+    width: 140px
+    height: 140px
+    border-radius: 28px
+    overflow: hidden
+@include mq-between(0, $bp-sm)
+    width: 104px
+    height: 104px
+    border-radius: 22px
+
+.app-meta
+.stars
+    color: #ffb400
+    i
+        font-size: .9rem
+        margin-right: 1px
+.price-note
+    color: #6c757d // text-secondary-emphasis 類似色
+
+// ===== 截圖區（符合你截圖：手機1/平板2/桌機4）=====
+.screens
+  // 分頁標籤列微調
+.nav-underline .nav-link
+    padding: .25rem .5rem
+    &.active
+        font-weight: 600
+
+  // 磁磚外框（LINE 綠）
+.screenshot-tile
+    background: $line-green
+    border-radius: $radius-lg
+    padding: 1rem
+    display: flex
+    align-items: center
+    justify-content: center
+    min-height: 260px
+    @include mq-min($bp-sm)
+    min-height: 300px
+    @include mq-min($bp-lg)
+    min-height: 360px
+
+  // 圖片長條比例控制
+.screenshot-img
+    width: auto
+    max-height: 520px
+
+// ===== 通用工具（可搭配 Bootstrap 用）=====
+.object-fit-cover
+    object-fit: cover
+.object-fit-contain
+    object-fit: contain
+.w-max-650
+    max-width: 650px
+.min100vh
+    min-height: 100vh
+.top54px
+    top: 54px
+.fz-fluid
+    font-size: clamp(14px, 1.2vw + .5rem, 20px)
+
+// 顯示控制：只在手機顯示 / 只在桌機顯示
+.only-mobile
+@include mq-min($bp-md)
+    display: none !important
+.only-desktop
+    display: none !important
+@include mq-min($bp-md)
+    display: block !important
+
+@include hnpx(150)
+@include hnpx(250)
+@include hnpx(300)
+@include wnpx(150)
+@include wnpx(250)
+@include wnpx(350)
+@include wnpx(650)
+@include hnpx(700)
+@include hnpx(850)
+@include hnpx(500)
+@include hnpx(497)
+@include wnpx(231)
+@include hnpx(30)
+@include wnpx(30)
+@include hnpx(50)
+
+// 字級工具：.fz-12 ~ .fz-20（每 2px 一檔）
+@for $i from 1 through 5
+$size: 10 + $i * 2
+.fz-#{$size}
+    font-size: #{$size}px
